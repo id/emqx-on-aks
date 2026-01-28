@@ -1,0 +1,36 @@
+apiVersion: apps.emqx.io/v2beta1
+kind: EMQX
+metadata:
+  namespace: emqx
+  name: emqx
+spec:
+  image: emqx/emqx:6.1.0
+  config:
+    data: |
+      license.key = evaluation
+      retainer {
+        backend {
+          enable = true
+          storage_type = disc
+          type = built_in_database
+        }
+      }
+
+  coreTemplate:
+    spec:
+      volumeClaimTemplates:
+        ## more information about storage classes: https://learn.microsoft.com/en-us/azure/aks/concepts-storage#storage-classes
+        storageClassName: default
+        resources:
+          requests:
+            storage: 10Gi
+        accessModes:
+        - ReadWriteOnce
+  dashboardServiceTemplate:
+    spec:
+      ## more information about load balancer: https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard
+      type: LoadBalancer
+  listenersServiceTemplate:
+    spec:
+      ## more information about load balancer: https://learn.microsoft.com/en-us/azure/aks/load-balancer-standard
+      type: LoadBalancer
